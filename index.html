@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview Kit — Sanskriti Verma</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5F3EE;
+    --surface: #FFFFFF;
+    --surface2: #EFEDE8;
+    --border: #D8D4CC;
+    --border2: #C5C0B6;
+    --text: #1A1916;
+    --text2: #5C5850;
+    --text3: #9A9388;
+    --accent: #2D4A3E;
+    --accent2: #4A7C68;
+    --accent-bg: #E8F0EC;
+    --yellow: #C8A84B;
+    --yellow-bg: #FAF4E2;
+    --red: #A0392B;
+    --red-bg: #F5E8E6;
+    --blue: #2B4A78;
+    --blue-bg: #E6EDF5;
+    --purple: #5B3D8A;
+    --purple-bg: #EFE8F8;
+    --orange: #A0521E;
+    --orange-bg: #F5EDE6;
+    --font-display: 'DM Serif Display', Georgia, serif;
+    --font-body: 'Instrument Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+    --radius: 8px;
+    --radius-lg: 14px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04);
+    --shadow-md: 0 2px 8px rgba(0,0,0,0.08), 0 8px 24px rgba(0,0,0,0.06);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* SIDEBAR LAYOUT */
+  .layout { display: flex; min-height: 100vh; }
+
+  .sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar-header {
+    padding: 24px 20px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .candidate-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--accent-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--accent);
+    margin-bottom: 12px;
+    border: 2px solid var(--accent2);
+  }
+
+  .candidate-name {
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+
+  .candidate-meta {
+    font-size: 12px;
+    color: var(--text3);
+    font-family: var(--font-mono);
+    line-height: 1.7;
+  }
+
+  .candidate-meta a { color: var(--accent2); text-decoration: none; }
+
+  .progress-bar-wrap {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .progress-label {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--text3);
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .progress-track {
+    height: 4px;
+    background: var(--surface2);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent2);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  .nav-section {
+    padding: 10px 12px 4px;
+    font-size: 10px;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text3);
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    margin: 1px 8px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 13.5px;
+    color: var(--text2);
+    transition: all 0.15s;
+    border: none;
+    background: none;
+    width: calc(100% - 16px);
+    text-align: left;
+  }
+
+  .nav-item:hover { background: var(--surface2); color: var(--text); }
+  .nav-item.active { background: var(--accent-bg); color: var(--accent); font-weight: 600; }
+
+  .nav-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+    flex-shrink: 0;
+  }
+
+  .nav-item.active .nav-dot { background: var(--accent); border-color: var(--accent); }
+
+  .nav-count {
+    margin-left: auto;
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--text3);
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .save-indicator {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--text3);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .save-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent2); }
+  .save-dot.saving { background: var(--yellow); animation: pulse 1s infinite; }
+
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  /* MAIN CONTENT */
+  .main {
+    flex: 1;
+    overflow-y: auto;
+    max-width: 840px;
+  }
+
+  .page { display: none; padding: 36px 40px; }
+  .page.active { display: block; }
+
+  .page-header {
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .page-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+
+  .page-title {
+    font-family: var(--font-display);
+    font-size: 30px;
+    color: var(--text);
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+
+  .page-desc {
+    font-size: 14px;
+    color: var(--text2);
+  }
+
+  /* QUESTION CARD */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s;
+  }
+
+  .q-card:hover { box-shadow: var(--shadow-md); }
+
+  .q-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .q-number {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text3);
+    padding: 4px 8px;
+    background: var(--surface2);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .q-content { flex: 1; }
+
+  .q-badge {
+    display: inline-block;
+    font-size: 10.5px;
+    font-family: var(--font-mono);
+    padding: 2px 9px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .badge-tech { background: var(--blue-bg); color: var(--blue); }
+  .badge-proj { background: var(--orange-bg); color: var(--orange); }
+  .badge-behav { background: var(--accent-bg); color: var(--accent); }
+  .badge-sit { background: var(--yellow-bg); color: #7A6020; }
+  .badge-hr { background: var(--purple-bg); color: var(--purple); }
+  .badge-final { background: var(--red-bg); color: var(--red); }
+  .badge-concept { background: var(--surface2); color: var(--text2); }
+
+  .q-text {
+    font-size: 14.5px;
+    color: var(--text);
+    line-height: 1.65;
+    font-weight: 500;
+  }
+
+  .q-hint {
+    font-size: 12.5px;
+    color: var(--text3);
+    margin-top: 6px;
+    font-style: italic;
+  }
+
+  .q-bottom { margin-top: 14px; }
+
+  .score-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .score-label {
+    font-size: 11.5px;
+    font-family: var(--font-mono);
+    color: var(--text3);
+  }
+
+  .score-pills {
+    display: flex;
+    gap: 4px;
+  }
+
+  .score-pill {
+    width: 32px;
+    height: 28px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 12px;
+    font-family: var(--font-mono);
+    color: var(--text2);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.12s;
+    font-weight: 500;
+  }
+
+  .score-pill:hover { border-color: var(--accent2); color: var(--accent); }
+  .score-pill.s1.sel { background:#FBECEC; border-color:#C0392B; color:#C0392B; }
+  .score-pill.s2.sel { background:#FDF3E3; border-color:#E08A1C; color:#c07010; }
+  .score-pill.s3.sel { background:#FAFAE0; border-color:#B0A920; color:#7A7810; }
+  .score-pill.s4.sel { background:#E8F5E9; border-color:#4CAF50; color:#2E7D32; }
+  .score-pill.s5.sel { background:var(--accent-bg); border-color:var(--accent2); color:var(--accent); }
+
+  .note-field {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    font-size: 13px;
+    font-family: var(--font-body);
+    color: var(--text);
+    background: var(--surface2);
+    resize: vertical;
+    min-height: 64px;
+    outline: none;
+    transition: border-color 0.15s;
+    line-height: 1.6;
+  }
+
+  .note-field:focus { border-color: var(--accent2); background: var(--surface); }
+  .note-field::placeholder { color: var(--text3); }
+
+  /* OVERALL RATINGS */
+  .ratings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .rating-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .rating-card-label {
+    font-size: 12px;
+    font-family: var(--font-mono);
+    color: var(--text3);
+    margin-bottom: 8px;
+  }
+
+  .stars {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+
+  .star {
+    font-size: 20px;
+    cursor: pointer;
+    color: var(--border2);
+    transition: color 0.1s, transform 0.1s;
+    line-height: 1;
+  }
+
+  .star:hover { transform: scale(1.2); }
+  .star.on { color: var(--yellow); }
+
+  .rating-value {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text3);
+  }
+
+  /* SUMMARY / PROFILE SECTION */
+  .profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .profile-stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 14px 16px;
+    text-align: center;
+  }
+
+  .profile-stat-num {
+    font-family: var(--font-display);
+    font-size: 26px;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .profile-stat-label {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--text3);
+  }
+
+  /* VERDICT */
+  .verdict-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+  }
+
+  .verdict-btn {
+    padding: 10px 22px;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    font-size: 13px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    cursor: pointer;
+    background: var(--surface);
+    color: var(--text2);
+    transition: all 0.15s;
+  }
+
+  .verdict-btn:hover { border-color: var(--border2); color: var(--text); }
+  .verdict-btn.v-strong.sel { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .verdict-btn.v-hire.sel { background: var(--accent-bg); border-color: var(--accent2); color: var(--accent); }
+  .verdict-btn.v-maybe.sel { background: var(--yellow-bg); border-color: var(--yellow); color: #7A6020; }
+  .verdict-btn.v-no.sel { background: var(--red-bg); border-color: var(--red); color: var(--red); }
+
+  /* PRINT / EXPORT */
+  .action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 13px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--text);
+    transition: all 0.15s;
+    text-decoration: none;
+  }
+
+  .action-btn:hover { background: var(--surface2); border-color: var(--border2); }
+  .action-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .action-btn.primary:hover { background: var(--accent2); border-color: var(--accent2); }
+
+  .actions-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+
+  /* SECTION DIVIDER */
+  .section-sep {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text3);
+    margin: 24px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-sep::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* SKILLS TAGS */
+  .skills-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+
+  .skill-tag {
+    font-size: 11.5px;
+    font-family: var(--font-mono);
+    padding: 3px 10px;
+    border-radius: 4px;
+    background: var(--surface2);
+    color: var(--text2);
+    border: 1px solid var(--border);
+  }
+
+  .skill-tag.highlight { background: var(--accent-bg); color: var(--accent); border-color: #B8D4C8; }
+
+  /* TIMER */
+  .timer-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 12px 18px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .timer-display {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--accent);
+    min-width: 72px;
+  }
+
+  .timer-display.warning { color: var(--red); }
+
+  .timer-btn {
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-family: var(--font-mono);
+    cursor: pointer;
+    background: var(--surface2);
+    color: var(--text2);
+    transition: all 0.12s;
+  }
+
+  .timer-btn:hover { background: var(--border); }
+
+  .timer-label { font-size: 12px; color: var(--text3); font-family: var(--font-mono); margin-left: auto; }
+
+  /* INFO BOX */
+  .info-box {
+    background: var(--accent-bg);
+    border: 1px solid #B8D4C8;
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--accent);
+    margin-bottom: 16px;
+    line-height: 1.55;
+  }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13.5px;
+    color: var(--text2);
+  }
+
+  .checklist li:last-child { border-bottom: none; }
+
+  .check-box {
+    width: 18px; height: 18px;
+    border-radius: 4px;
+    border: 1.5px solid var(--border2);
+    background: var(--surface);
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+    transition: all 0.12s;
+  }
+
+  .check-box.checked { background: var(--accent); border-color: var(--accent); }
+  .check-box.checked::after { content: '✓'; color: white; font-size: 11px; font-weight: bold; }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--text);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-family: var(--font-mono);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.25s;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 700px) {
+    .sidebar { width: 220px; }
+    .page { padding: 24px 20px; }
+    .ratings-grid { grid-template-columns: 1fr; }
+    .profile-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media print {
+    .sidebar { display: none; }
+    .main { max-width: 100%; }
+    .page { display: block !important; }
+    .q-card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="candidate-avatar">SV</div>
+      <div class="candidate-name">Sanskriti Verma</div>
+      <div class="candidate-meta">
+        BCA AIML · LNCTU Bhopal<br>
+        CGPA 8.18 · May 2026<br>
+        <a href="mailto:sanskritiverma07@gmail.com">sanskritiverma07@gmail.com</a><br>
+        8357073405
+      </div>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-label">
+        <span>Completion</span>
+        <span id="progress-pct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="nav-section">Sections</div>
+
+    <button class="nav-item active" onclick="showPage('overview')">
+      <span class="nav-dot"></span> Overview
+    </button>
+    <button class="nav-item" onclick="showPage('technical')">
+      <span class="nav-dot"></span> Technical
+      <span class="nav-count">10 Qs</span>
+    </button>
+    <button class="nav-item" onclick="showPage('projects')">
+      <span class="nav-dot"></span> Projects
+      <span class="nav-count">6 Qs</span>
+    </button>
+    <button class="nav-item" onclick="showPage('behavioural')">
+      <span class="nav-dot"></span> Behavioural
+      <span class="nav-count">7 Qs</span>
+    </button>
+    <button class="nav-item" onclick="showPage('situational')">
+      <span class="nav-dot"></span> Situational
+      <span class="nav-count">6 Qs</span>
+    </button>
+    <button class="nav-item" onclick="showPage('hr')">
+      <span class="nav-dot"></span> HR & Culture
+      <span class="nav-count">6 Qs</span>
+    </button>
+    <button class="nav-item" onclick="showPage('closing')">
+      <span class="nav-dot"></span> Closing
+      <span class="nav-count">4 Qs</span>
+    </button>
+    <button class="nav-item" onclick="showPage('verdict')">
+      <span class="nav-dot"></span> Verdict
+    </button>
+
+    <div class="sidebar-footer">
+      <div class="save-indicator">
+        <div class="save-dot" id="save-dot"></div>
+        <span id="save-text">All changes saved</span>
+      </div>
+      <br>
+      <button class="action-btn" onclick="clearAll()" style="width:100%;justify-content:center;font-size:12px;padding:7px;">Reset all data</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- OVERVIEW PAGE -->
+    <div class="page active" id="page-overview">
+      <div class="page-header">
+        <div class="page-tag" style="color:var(--accent)">Interview Kit</div>
+        <div class="page-title">Candidate Overview</div>
+        <div class="page-desc">Review the candidate profile before starting the interview. All notes and scores auto-save to your browser.</div>
+      </div>
+
+      <div class="info-box">
+        ⏱ &nbsp;Recommended duration: <strong>60–75 minutes</strong>. Start the timer on the Technical page and pace yourself — aim for ~6 minutes per question.
+      </div>
+
+      <div class="profile-grid">
+        <div class="profile-stat">
+          <div class="profile-stat-num">8.18</div>
+          <div class="profile-stat-label">CGPA</div>
+        </div>
+        <div class="profile-stat">
+          <div class="profile-stat-num">2</div>
+          <div class="profile-stat-label">Work Roles</div>
+        </div>
+        <div class="profile-stat">
+          <div class="profile-stat-num">5</div>
+          <div class="profile-stat-label">Projects</div>
+        </div>
+      </div>
+
+      <div class="section-sep">Academic Background</div>
+      <div class="q-card">
+        <div class="q-text">BCA (AI & ML) — LNCTU Bhopal, graduating May 2026</div>
+        <div class="q-hint">Class 10: 91.8% · Class 12: 90.4% — St. Francis Senior Secondary School</div>
+      </div>
+
+      <div class="section-sep">Work Experience</div>
+      <div class="q-card">
+        <div class="q-badge badge-tech">Current Role</div>
+        <div class="q-text">Python AIML Trainer — Refftonix Robotics Labs, Bhopal</div>
+        <div class="q-hint">Sep 2025 – Apr 2026 · Teaching AI/ML, conducting live projects, mentoring, onboarding</div>
+      </div>
+      <div class="q-card">
+        <div class="q-badge badge-hr">Previous Role</div>
+        <div class="q-text">HR & Operations Lead</div>
+        <div class="q-hint">Dec 2024 – Aug 2025 · Recruitment, KPI monitoring, compliance, appraisals</div>
+      </div>
+
+      <div class="section-sep">Core Skills</div>
+      <div class="skills-wrap">
+        <span class="skill-tag highlight">Python</span>
+        <span class="skill-tag highlight">Machine Learning</span>
+        <span class="skill-tag highlight">OpenCV / YOLO</span>
+        <span class="skill-tag highlight">TensorFlow / PyTorch</span>
+        <span class="skill-tag highlight">LLM / RAG</span>
+        <span class="skill-tag highlight">Agentic AI</span>
+        <span class="skill-tag">NLP</span>
+        <span class="skill-tag">ETL Pipeline</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">Power BI / Tableau</span>
+        <span class="skill-tag">NumPy / Pandas</span>
+        <span class="skill-tag">Scikit-learn</span>
+        <span class="skill-tag">Hadoop</span>
+        <span class="skill-tag">ArduPilot</span>
+        <span class="skill-tag">C / C++</span>
+        <span class="skill-tag">R</span>
+        <span class="skill-tag">MediaPipeline</span>
+      </div>
+
+      <div class="section-sep">Pre-Interview Checklist</div>
+      <ul class="checklist">
+        <li><div class="check-box" onclick="toggleCheck(this)" data-key="chk1"></div> Review VOX project at the live link: dear-orangehpaait36pd.edgeone.app</li>
+        <li><div class="check-box" onclick="toggleCheck(this)" data-key="chk2"></div> Note the unusual HR → AI trainer career pivot — prepare to probe intent</li>
+        <li><div class="check-box" onclick="toggleCheck(this)" data-key="chk3"></div> Wide skill set listed — focus on depth, not coverage</li>
+        <li><div class="check-box" onclick="toggleCheck(this)" data-key="chk4"></div> Candidate is still completing BCA (May 2026) — clarify availability date</li>
+        <li><div class="check-box" onclick="toggleCheck(this)" data-key="chk5"></div> Confirm role alignment (ML Engineer / Data Scientist / AI Developer)</li>
+      </ul>
+    </div>
+
+    <!-- TECHNICAL PAGE -->
+    <div class="page" id="page-technical">
+      <div class="page-header">
+        <div class="page-tag" style="color:var(--blue)">Section 1 of 6</div>
+        <div class="page-title">Technical Questions</div>
+        <div class="page-desc">Probe depth on ML, CV, NLP, data engineering, and system design. Don't accept surface-level answers — ask follow-ups.</div>
+      </div>
+
+      <div class="timer-bar">
+        <div class="timer-display" id="timer-display">00:00</div>
+        <button class="timer-btn" onclick="timerToggle()">Start</button>
+        <button class="timer-btn" onclick="timerReset()">Reset</button>
+        <span class="timer-label">Target: 60 min total</span>
+      </div>
+
+      <div class="section-sep">Machine Learning Fundamentals</div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">T-01</div>
+          <div class="q-content">
+            <div class="q-badge badge-tech">ML fundamentals</div>
+            <div class="q-text">Walk me through the bias–variance tradeoff with a concrete example from a model you actually trained. What was the problem, how did you detect the issue, and how did you fix it?</div>
+            <div class="q-hint">Look for: understanding of overfitting/underfitting, regularisation, train/val/test split discipline</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section">
+            <span class="score-label">Score:</span>
+            <div class="score-pills" data-key="T01">
+              <div class="score-pill s1" onclick="scoreQ(this,'T01',1)">1</div>
+              <div class="score-pill s2" onclick="scoreQ(this,'T01',2)">2</div>
+              <div class="score-pill s3" onclick="scoreQ(this,'T01',3)">3</div>
+              <div class="score-pill s4" onclick="scoreQ(this,'T01',4)">4</div>
+              <div class="score-pill s5" onclick="scoreQ(this,'T01',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-T01" placeholder="Notes on answer..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">T-02</div>
+          <div class="q-content">
+            <div class="q-badge badge-tech">Model evaluation</div>
+            <div class="q-text">When would you choose F1 score over accuracy, and when would you use AUC-ROC instead? Give me a real scenario where the wrong metric would have led to a bad decision.</div>
+            <div class="q-hint">Look for: class imbalance awareness, business impact thinking, metric selection reasoning</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section">
+            <span class="score-label">Score:</span>
+            <div class="score-pills" data-key="T02">
+              <div class="score-pill s1" onclick="scoreQ(this,'T02',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'T02',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'T02',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'T02',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'T02',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-T02" placeholder="Notes on answer..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">T-03</div>
+          <div class="q-content">
+            <div class="q-badge badge-tech">Supervised learning</div>
+            <div class="q-text">Compare Random Forest and XGBoost — when would you prefer one over the other? Have you used either in production or in a project? What hyperparameters did you tune?</div>
+            <div class="q-hint">Look for: ensemble understanding, practical tuning experience, not just theoretical knowledge</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section">
+            <span class="score-label">Score:</span>
+            <div class="score-pills" data-key="T03">
+              <div class="score-pill s1" onclick="scoreQ(this,'T03',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'T03',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'T03',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'T03',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'T03',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-T03" placeholder="Notes on answer..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+
+      <div class="section-sep">Computer Vision & OpenCV</div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">T-04</div>
+          <div class="q-content">
+            <div class="q-badge badge-tech">Computer vision</div>
+            <div class="q-text">In your YOLO-based drone project, how did you handle inference latency on edge hardware? What was your FPS and how did you trade off model size vs. accuracy?</div>
+            <div class="q-hint">Look for: quantisation, YOLO model variants (n/s/m/l), hardware awareness (GPU/CPU), batching strategy</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section">
+            <span class="score-label">Score:</span>
+            <div class="score-pills" data-key="T04">
+              <div class="score-pill s1" onclick="scoreQ(this,'T04',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'T04',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'T04',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'T04',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'T04',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-T04" placeholder="Notes on answer..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">T-05</div>
+          <div class="q-content">
+            <div class="q-badge badge-tech">Computer vision</div>
+            <div class="q-text">In your hand-tracking / gesture art project, how did you extract skeletal landmarks using MediaPipe? What preprocessing did you apply to reduce jitter and noise in the hand coordinates?</div>
+            <div class="q-hint">Look for: landmark indices, confidence thresholds, smoothing algorithms (Kalman, moving average)</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section">
+            <span class="score-label">Score:</span>
+            <div class="score-pills" data-key="T05">
+              <div class="score-pill s1" onclick="scoreQ(this,'T05',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'T05',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'T05',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'T05',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'T05',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-T05" placeholder="Notes on answer..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+
+      <div class="section-sep">NLP & LLMs</div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">T-06</div>
+          <div class="q-content">
+            <div class="q-badge badge-tech">RAG / LLMs</div>
+            <div class="q-text">VOX uses RAG with a vector DB. What chunking strategy did you use — fixed-size, sentence-based, semantic? How did you evaluate retrieval quality? What recall/precision did you see?</div>
+            <div class="q-hint">Look for: chunk overlap, embedding model choice, cosine similarity, eval with RAGAS or manual</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section">
+            <span class="score-label">Score:</span>
+            <div class="score-pills" data-key="T06">
+              <div class="score-pill s1" onclick="scoreQ(this,'T06',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'T06',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'T06',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'T06',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'T06',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-T06" placeholder="Notes on answer..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">T-07</div>
+          <div class="q-content">
+            <div class="q-badge badge-tech">Agentic AI</div>
+            <div class="q-text">What does "agentic AI" mean to you technically? In VOX, what decisions does the agent make autonomously versus rule-based logic? How do you prevent the agent from going off-track?</div>
+            <div class="q-hint">Look for: tool use, planning loops, guardrails, ReAct/chain-of-thought patterns, hallucination prevention</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section">
+            <span class="score-label">Score:</span>
+            <div class="score-pills" data-key="T07">
+              <div class="score-pill s1" onclick="scoreQ(this,'T07',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'T07',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'T07',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'T07',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'T07',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-T07" placeholder="Notes on answer..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+
+      <div class="section-sep">Data Engineering</div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">T-08</div>
+          <div class="q-content">
+            <div class="q-badge badge-tech">ETL / Pipelines</div>
+            <div class="q-text">Describe an ETL pipeline you designed end-to-end. What were the data sources, what transformations did you apply, and how did you handle bad data, schema drift, or late-arriving records?</div>
+            <div class="q-hint">Look for: practical pipeline thinking, error handling, idempotency, data quality checks</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section">
+            <span class="score-label">Score:</span>
+            <div class="score-pills" data-key="T08">
+              <div class="score-pill s1" onclick="scoreQ(this,'T08',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'T08',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'T08',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'T08',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'T08',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-T08" placeholder="Notes on answer..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">T-09</div>
+          <div class="q-content">
+            <div class="q-badge badge-tech">SQL / Databases</div>
+            <div class="q-text">Write a query (in your head or on paper): given a table of sensor_readings(device_id, timestamp, value), find the device with the highest average reading in the last 24 hours, excluding outliers beyond 3 standard deviations.</div>
+            <div class="q-hint">Look for: GROUP BY, HAVING, window functions, timestamp filtering, statistical thinking</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section">
+            <span class="score-label">Score:</span>
+            <div class="score-pills" data-key="T09">
+              <div class="score-pill s1" onclick="scoreQ(this,'T09',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'T09',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'T09',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'T09',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'T09',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-T09" placeholder="Notes on answer..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">T-10</div>
+          <div class="q-content">
+            <div class="q-badge badge-tech">IoT integration</div>
+            <div class="q-text">In your IoT security system, how did you synchronise sensor data streams with the CV pipeline in real-time? How did you handle clock drift, missed frames, or sensor dropouts without crashing the system?</div>
+            <div class="q-hint">Look for: message queues, threading, async processing, fault tolerance design, buffering</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section">
+            <span class="score-label">Score:</span>
+            <div class="score-pills" data-key="T10">
+              <div class="score-pill s1" onclick="scoreQ(this,'T10',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'T10',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'T10',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'T10',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'T10',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-T10" placeholder="Notes on answer..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECTS PAGE -->
+    <div class="page" id="page-projects">
+      <div class="page-header">
+        <div class="page-tag" style="color:var(--orange)">Section 2 of 6</div>
+        <div class="page-title">Project Deep-Dives</div>
+        <div class="page-desc">Test ownership, decision-making, and the ability to reflect critically. Good engineers know what went wrong.</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">P-01</div>
+          <div class="q-content">
+            <div class="q-badge badge-proj">VOX — system design</div>
+            <div class="q-text">Walk me through the complete architecture of VOX — from user speech input to the final coaching output. Where exactly does RAG fit, and how does the agentic layer interact with the LLM?</div>
+            <div class="q-hint">Look for: clear data flow, understanding of component boundaries, not just buzzword repetition</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section"><span class="score-label">Score:</span>
+            <div class="score-pills" data-key="P01">
+              <div class="score-pill s1" onclick="scoreQ(this,'P01',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'P01',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'P01',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'P01',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'P01',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-P01" placeholder="Notes..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">P-02</div>
+          <div class="q-content">
+            <div class="q-badge badge-proj">Drone — ML model</div>
+            <div class="q-text">For the predictive hardware failure model on the drone — what features did you extract from telemetry data? What algorithm did you use and how did you validate it given the tiny dataset size you likely had?</div>
+            <div class="q-hint">Look for: feature engineering, anomaly detection vs classification, synthetic data, cross-validation on small sets</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section"><span class="score-label">Score:</span>
+            <div class="score-pills" data-key="P02">
+              <div class="score-pill s1" onclick="scoreQ(this,'P02',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'P02',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'P02',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'P02',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'P02',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-P02" placeholder="Notes..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">P-03</div>
+          <div class="q-content">
+            <div class="q-badge badge-proj">IoT security system</div>
+            <div class="q-text">Your IoT security project combines facial recognition, motion detection, and weather sensing. How did you fuse these three data modalities to trigger an alert? What was your false positive rate and how did you reduce it?</div>
+            <div class="q-hint">Look for: decision logic, threshold tuning, sensor fusion strategy, false alarm awareness</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section"><span class="score-label">Score:</span>
+            <div class="score-pills" data-key="P03">
+              <div class="score-pill s1" onclick="scoreQ(this,'P03',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'P03',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'P03',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'P03',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'P03',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-P03" placeholder="Notes..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">P-04</div>
+          <div class="q-content">
+            <div class="q-badge badge-proj">Art canvas</div>
+            <div class="q-text">The generative art project uses "algorithmic symmetry." How did you implement this — was it reflection across an axis, rotational symmetry, or something else? Walk me through the math or logic.</div>
+            <div class="q-hint">Look for: specific implementation detail, coordinate transformation, rendering pipeline</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section"><span class="score-label">Score:</span>
+            <div class="score-pills" data-key="P04">
+              <div class="score-pill s1" onclick="scoreQ(this,'P04',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'P04',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'P04',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'P04',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'P04',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-P04" placeholder="Notes..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">P-05</div>
+          <div class="q-content">
+            <div class="q-badge badge-proj">Failure reflection</div>
+            <div class="q-text">Which of your projects had the messiest failure during development? What broke, what did you do in the moment, and what would you architect differently today with what you know now?</div>
+            <div class="q-hint">Look for: honest reflection, problem-solving under pressure, growth mindset, engineering maturity</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section"><span class="score-label">Score:</span>
+            <div class="score-pills" data-key="P05">
+              <div class="score-pill s1" onclick="scoreQ(this,'P05',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'P05',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'P05',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'P05',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'P05',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-P05" placeholder="Notes..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">P-06</div>
+          <div class="q-content">
+            <div class="q-badge badge-proj">Scalability</div>
+            <div class="q-text">If you had to take any one of your projects and deploy it to serve 10,000 users per day, what would be the biggest bottleneck and how would you address it?</div>
+            <div class="q-hint">Look for: infrastructure thinking, caching, model serving (FastAPI/Triton/TorchServe), load balancing awareness</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section"><span class="score-label">Score:</span>
+            <div class="score-pills" data-key="P06">
+              <div class="score-pill s1" onclick="scoreQ(this,'P06',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'P06',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'P06',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'P06',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'P06',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-P06" placeholder="Notes..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEHAVIOURAL PAGE -->
+    <div class="page" id="page-behavioural">
+      <div class="page-header">
+        <div class="page-tag" style="color:var(--accent)">Section 3 of 6</div>
+        <div class="page-title">Behavioural Questions</div>
+        <div class="page-desc">Use STAR format (Situation, Task, Action, Result). Push for specifics — "we" answers need to be broken down to "I".</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">B-01</div>
+          <div class="q-content">
+            <div class="q-badge badge-behav">Teaching & communication</div>
+            <div class="q-text">Describe a student at Refftonix Robotics who genuinely struggled to grasp a core ML concept. What specific approach did you try, what didn't work, and how did you ultimately help them understand it?</div>
+            <div class="q-hint">Look for: patience, adaptability in explanation style, empathy, not just "I explained it better"</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section"><span class="score-label">Score:</span>
+            <div class="score-pills" data-key="B01">
+              <div class="score-pill s1" onclick="scoreQ(this,'B01',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'B01',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'B01',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'B01',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'B01',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-B01" placeholder="Notes..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">B-02</div>
+          <div class="q-content">
+            <div class="q-badge badge-behav">Career pivot</div>
+            <div class="q-text">You moved from HR & Operations Lead to AI trainer — that's a significant switch. Was it planned or reactive? What specifically made you leave HR, and how did you make sure you were ready for a technical teaching role?</div>
+            <div class="q-hint">Look for: intentionality, self-awareness, skill bridge, not just "I always loved AI"</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section"><span class="score-label">Score:</span>
+            <div class="score-pills" data-key="B02">
+              <div class="score-pill s1" onclick="scoreQ(this,'B02',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'B02',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'B02',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'B02',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'B02',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-B02" placeholder="Notes..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">B-03</div>
+          <div class="q-content">
+            <div class="q-badge badge-behav">Self-directed learning</div>
+            <div class="q-text">Pick one skill on your resume — ArduPilot, Hadoop, RAG, or any other — that you learned entirely on your own without a course or teacher. How did you structure your learning, and how did you know when you actually knew it?</div>
+            <div class="q-hint">Look for: structured self-teaching, project-based validation, intellectual honesty about gaps</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section"><span class="score-label">Score:</span>
+            <div class="score-pills" data-key="B03">
+              <div class="score-pill s1" onclick="scoreQ(this,'B03',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'B03',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'B03',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'B03',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'B03',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-B03" placeholder="Notes..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">B-04</div>
+          <div class="q-content">
+            <div class="q-badge badge-behav">Handling pressure</div>
+            <div class="q-text">Tell me about a time you had a hard deadline — project, training delivery, or otherwise — and things genuinely weren't going as planned. What did you cut, what did you keep, and how did you communicate the situation?</div>
+            <div class="q-hint">Look for: prioritisation logic, proactive communication, not "I worked harder"</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section"><span class="score-label">Score:</span>
+            <div class="score-pills" data-key="B04">
+              <div class="score-pill s1" onclick="scoreQ(this,'B04',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'B04',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'B04',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'B04',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'B04',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-B04" placeholder="Notes..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">B-05</div>
+          <div class="q-content">
+            <div class="q-badge badge-behav">Conflict or feedback</div>
+            <div class="q-text">Describe a situation where you received critical feedback — from a manager, peer, or student — that you initially disagreed with. How did you respond in the moment and what did you do with it afterwards?</div>
+            <div class="q-hint">Look for: defensiveness vs openness, whether they updated their thinking, constructive processing</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section"><span class="score-label">Score:</span>
+            <div class="score-pills" data-key="B05">
+              <div class="score-pill s1" onclick="scoreQ(this,'B05',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'B05',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'B05',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'B05',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'B05',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-B05" placeholder="Notes..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">B-06</div>
+          <div class="q-content">
+            <div class="q-badge badge-behav">Initiative</div>
+            <div class="q-text">Tell me about something you built, fixed, or improved that nobody asked you to — at work, college, or on a personal project. What motivated you to start, and what was the outcome?</div>
+            <div class="q-hint">Look for: intrinsic motivation, ownership mindset, follow-through on self-initiated work</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section"><span class="score-label">Score:</span>
+            <div class="score-pills" data-key="B06">
+              <div class="score-pill s1" onclick="scoreQ(this,'B06',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'B06',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'B06',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'B06',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'B06',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-B06" placeholder="Notes..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">B-07</div>
+          <div class="q-content">
+            <div class="q-badge badge-behav">Collaboration</div>
+            <div class="q-text">Describe a project or task where you had to depend on someone else for a critical piece of work, and they were delayed or delivered something below standard. How did you handle it without damaging the relationship?</div>
+            <div class="q-hint">Look for: diplomacy, accountability without blame, process improvement thinking</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section"><span class="score-label">Score:</span>
+            <div class="score-pills" data-key="B07">
+              <div class="score-pill s1" onclick="scoreQ(this,'B07',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'B07',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'B07',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'B07',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'B07',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-B07" placeholder="Notes..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- SITUATIONAL PAGE -->
+    <div class="page" id="page-situational">
+      <div class="page-header">
+        <div class="page-tag" style="color:#7A6020">Section 4 of 6</div>
+        <div class="page-title">Situational Questions</div>
+        <div class="page-desc">Hypotheticals that reveal how she thinks under pressure and ambiguity. There's no perfect answer — you're looking for the reasoning process.</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">S-01</div>
+          <div class="q-content">
+            <div class="q-badge badge-sit">Model degradation</div>
+            <div class="q-text">Your deployed ML model starts giving worse predictions in production. You have no ground truth labels yet for the new data. How do you diagnose and respond in the first 24 hours?</div>
+            <div class="q-hint">Look for: data drift checks, distribution shift detection, shadow mode, rollback strategy, monitoring setup</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section"><span class="score-label">Score:</span>
+            <div class="score-pills" data-key="S01">
+              <div class="score-pill s1" onclick="scoreQ(this,'S01',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'S01',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'S01',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'S01',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'S01',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-S01" placeholder="Notes..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">S-02</div>
+          <div class="q-content">
+            <div class="q-badge badge-sit">Scope creep</div>
+            <div class="q-text">A stakeholder keeps adding new feature requests to your CV pipeline mid-sprint. Each new request would require rearchitecting parts of what you've already built. How do you handle it — technically and with the stakeholder?</div>
+            <div class="q-hint">Look for: technical decision making + communication balance, boundary setting, prioritisation framework</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section"><span class="score-label">Score:</span>
+            <div class="score-pills" data-key="S02">
+              <div class="score-pill s1" onclick="scoreQ(this,'S02',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'S02',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'S02',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'S02',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'S02',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-S02" placeholder="Notes..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">S-03</div>
+          <div class="q-content">
+            <div class="q-badge badge-sit">Data ethics</div>
+            <div class="q-text">You're building a facial recognition security system and realise midway through that your training data is 90% of one demographic. What do you do — technically and in terms of escalation to your manager?</div>
+            <div class="q-hint">Look for: data augmentation / collection plan, understanding of bias, willingness to escalate, not just "I'll fix the data"</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section"><span class="score-label">Score:</span>
+            <div class="score-pills" data-key="S03">
+              <div class="score-pill s1" onclick="scoreQ(this,'S03',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'S03',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'S03',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'S03',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'S03',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-S03" placeholder="Notes..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">S-04</div>
+          <div class="q-content">
+            <div class="q-badge badge-sit">Ambiguous problem</div>
+            <div class="q-text">A client says: "Our customer churn is increasing, help us predict who will leave next month." You have 2 years of transaction data and nothing else. Walk me through the first 3 things you'd do before writing a single line of code.</div>
+            <div class="q-hint">Look for: exploratory questions, EDA mindset, business understanding before modelling, churn definition clarification</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section"><span class="score-label">Score:</span>
+            <div class="score-pills" data-key="S04">
+              <div class="score-pill s1" onclick="scoreQ(this,'S04',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'S04',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'S04',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'S04',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'S04',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-S04" placeholder="Notes..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">S-05</div>
+          <div class="q-content">
+            <div class="q-badge badge-sit">Technical disagreement</div>
+            <div class="q-text">Your senior says to use a simple logistic regression for a problem; you believe a neural network would perform significantly better. How do you make your case, and what do you do if they still say no?</div>
+            <div class="q-hint">Look for: evidence-based persuasion, respect for hierarchy, A/B testing suggestion, knowing when to commit</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section"><span class="score-label">Score:</span>
+            <div class="score-pills" data-key="S05">
+              <div class="score-pill s1" onclick="scoreQ(this,'S05',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'S05',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'S05',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'S05',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'S05',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-S05" placeholder="Notes..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">S-06</div>
+          <div class="q-content">
+            <div class="q-badge badge-sit">Speed vs. quality</div>
+            <div class="q-text">You're 2 days from a demo and your model accuracy is at 71% — decent but not impressive. You can ship it as-is or spend 2 more days trying to push it to 82% with no guarantee. What do you decide and why?</div>
+            <div class="q-hint">Look for: risk calculus, communication to stakeholders, pragmatism vs. perfectionism balance</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section"><span class="score-label">Score:</span>
+            <div class="score-pills" data-key="S06">
+              <div class="score-pill s1" onclick="scoreQ(this,'S06',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'S06',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'S06',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'S06',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'S06',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-S06" placeholder="Notes..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- HR PAGE -->
+    <div class="page" id="page-hr">
+      <div class="page-header">
+        <div class="page-tag" style="color:var(--purple)">Section 5 of 6</div>
+        <div class="page-title">HR & Culture Questions</div>
+        <div class="page-desc">Understand motivation, working style, long-term goals, and cultural fit. Keep it conversational.</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">H-01</div>
+          <div class="q-content">
+            <div class="q-badge badge-hr">Motivation</div>
+            <div class="q-text">Why are you applying for this role specifically? What about this company or position made you decide this was worth your time to pursue?</div>
+            <div class="q-hint">Look for: genuine research into the company, role fit clarity, not generic "I want to grow" answers</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section"><span class="score-label">Score:</span>
+            <div class="score-pills" data-key="H01">
+              <div class="score-pill s1" onclick="scoreQ(this,'H01',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'H01',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'H01',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'H01',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'H01',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-H01" placeholder="Notes..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">H-02</div>
+          <div class="q-content">
+            <div class="q-badge badge-hr">Working style</div>
+            <div class="q-text">Do you work better with a lot of structure and clear direction, or do you prefer autonomy with a loose brief? Give me an example of a time you thrived in your preferred environment.</div>
+            <div class="q-hint">Look for: self-awareness, and fit with your team's actual working style</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section"><span class="score-label">Score:</span>
+            <div class="score-pills" data-key="H02">
+              <div class="score-pill s1" onclick="scoreQ(this,'H02',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'H02',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'H02',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'H02',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'H02',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-H02" placeholder="Notes..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">H-03</div>
+          <div class="q-content">
+            <div class="q-badge badge-hr">5-year vision</div>
+            <div class="q-text">Where do you see yourself in 5 years — in terms of role, skills, and the kind of impact you want to have? Is this role a stepping stone or a long-term destination for you?</div>
+            <div class="q-hint">Look for: clarity of direction without rigidity, honesty about ambition, alignment with what you can offer</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section"><span class="score-label">Score:</span>
+            <div class="score-pills" data-key="H03">
+              <div class="score-pill s1" onclick="scoreQ(this,'H03',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'H03',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'H03',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'H03',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'H03',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-H03" placeholder="Notes..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">H-04</div>
+          <div class="q-content">
+            <div class="q-badge badge-hr">Weaknesses</div>
+            <div class="q-text">What's a genuine professional weakness — not a disguised strength — that you're actively working on? How are you addressing it and what progress have you made?</div>
+            <div class="q-hint">Look for: honesty, self-awareness, active improvement plan (not just awareness)</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section"><span class="score-label">Score:</span>
+            <div class="score-pills" data-key="H04">
+              <div class="score-pill s1" onclick="scoreQ(this,'H04',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'H04',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'H04',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'H04',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'H04',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-H04" placeholder="Notes..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">H-05</div>
+          <div class="q-content">
+            <div class="q-badge badge-hr">Salary & logistics</div>
+            <div class="q-text">What are your salary expectations? When would you be available to start? Are you open to relocation or hybrid working arrangements?</div>
+            <div class="q-hint">Note: BCA completing May 2026 — may need notice or have exam constraints</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section"><span class="score-label">Score:</span>
+            <div class="score-pills" data-key="H05">
+              <div class="score-pill s1" onclick="scoreQ(this,'H05',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'H05',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'H05',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'H05',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'H05',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-H05" placeholder="Notes..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">H-06</div>
+          <div class="q-content">
+            <div class="q-badge badge-hr">Other offers</div>
+            <div class="q-text">Are you interviewing elsewhere? What stage are you at, and what criteria are you using to make your final decision?</div>
+            <div class="q-hint">Look for: urgency on our end, what she actually values in a job, competitive landscape</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section"><span class="score-label">Score:</span>
+            <div class="score-pills" data-key="H06">
+              <div class="score-pill s1" onclick="scoreQ(this,'H06',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'H06',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'H06',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'H06',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'H06',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-H06" placeholder="Notes..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- CLOSING PAGE -->
+    <div class="page" id="page-closing">
+      <div class="page-header">
+        <div class="page-tag" style="color:var(--red)">Section 6 of 6</div>
+        <div class="page-title">Closing Questions</div>
+        <div class="page-desc">Wrap up the interview, give her space to ask questions, and leave her with a clear next-step. How she questions you reveals a lot.</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">C-01</div>
+          <div class="q-content">
+            <div class="q-badge badge-final">Her questions</div>
+            <div class="q-text">Do you have any questions for us? [Allow 3–5 minutes and take notes on what she asks — this is one of the most revealing parts of the interview.]</div>
+            <div class="q-hint">Strong signals: questions about technical stack, team structure, feedback culture, challenges. Weak signals: salary/benefits before anything else, very generic questions, no questions at all.</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <textarea class="note-field" data-key="note-C01" placeholder="Record her questions verbatim here..." oninput="saveNote(this)" style="min-height:80px"></textarea>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">C-02</div>
+          <div class="q-content">
+            <div class="q-badge badge-final">What excites you most</div>
+            <div class="q-text">Of everything we've discussed about this role today, what are you most excited about? And what, if anything, gives you any hesitation?</div>
+            <div class="q-hint">Honest hesitation is a green flag — it shows self-awareness. No hesitation at all can be a red flag.</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section"><span class="score-label">Score:</span>
+            <div class="score-pills" data-key="C02">
+              <div class="score-pill s1" onclick="scoreQ(this,'C02',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'C02',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'C02',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'C02',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'C02',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-C02" placeholder="Notes..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">C-03</div>
+          <div class="q-content">
+            <div class="q-badge badge-final">Sell yourself</div>
+            <div class="q-text">If you could leave me with one thing — one argument for why you're the right person for this role — what would it be?</div>
+            <div class="q-hint">Look for: clarity of personal value proposition, confidence without arrogance, something unique not on the resume</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <div class="score-section"><span class="score-label">Score:</span>
+            <div class="score-pills" data-key="C03">
+              <div class="score-pill s1" onclick="scoreQ(this,'C03',1)">1</div><div class="score-pill s2" onclick="scoreQ(this,'C03',2)">2</div><div class="score-pill s3" onclick="scoreQ(this,'C03',3)">3</div><div class="score-pill s4" onclick="scoreQ(this,'C03',4)">4</div><div class="score-pill s5" onclick="scoreQ(this,'C03',5)">5</div>
+            </div>
+          </div>
+          <textarea class="note-field" data-key="note-C03" placeholder="Notes..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-number">C-04</div>
+          <div class="q-content">
+            <div class="q-badge badge-final">Next steps</div>
+            <div class="q-text">[Interviewer action] Communicate clear next steps: timeline for decision, who will follow up, what the next round looks like (if any). Thank her for her time.</div>
+            <div class="q-hint">Always close with a concrete next step. "We'll be in touch" is not a next step.</div>
+          </div>
+        </div>
+        <div class="q-bottom">
+          <textarea class="note-field" data-key="note-C04" placeholder="Next steps communicated..." oninput="saveNote(this)"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- VERDICT PAGE -->
+    <div class="page" id="page-verdict">
+      <div class="page-header">
+        <div class="page-tag" style="color:var(--text3)">Final Assessment</div>
+        <div class="page-title">Interview Verdict</div>
+        <div class="page-desc">Rate Sanskriti across key dimensions and record your overall hiring recommendation.</div>
+      </div>
+
+      <div class="section-sep">Dimension Ratings</div>
+      <div class="ratings-grid">
+        <div class="rating-card">
+          <div class="rating-card-label">Technical depth</div>
+          <div class="stars" data-dim="dim-tech">
+            <span class="star" onclick="rateDim('dim-tech',1)">★</span><span class="star" onclick="rateDim('dim-tech',2)">★</span><span class="star" onclick="rateDim('dim-tech',3)">★</span><span class="star" onclick="rateDim('dim-tech',4)">★</span><span class="star" onclick="rateDim('dim-tech',5)">★</span>
+          </div>
+          <div class="rating-value" id="val-dim-tech">Not rated</div>
+        </div>
+        <div class="rating-card">
+          <div class="rating-card-label">Project ownership</div>
+          <div class="stars" data-dim="dim-proj">
+            <span class="star" onclick="rateDim('dim-proj',1)">★</span><span class="star" onclick="rateDim('dim-proj',2)">★</span><span class="star" onclick="rateDim('dim-proj',3)">★</span><span class="star" onclick="rateDim('dim-proj',4)">★</span><span class="star" onclick="rateDim('dim-proj',5)">★</span>
+          </div>
+          <div class="rating-value" id="val-dim-proj">Not rated</div>
+        </div>
+        <div class="rating-card">
+          <div class="rating-card-label">Communication</div>
+          <div class="stars" data-dim="dim-comm">
+            <span class="star" onclick="rateDim('dim-comm',1)">★</span><span class="star" onclick="rateDim('dim-comm',2)">★</span><span class="star" onclick="rateDim('dim-comm',3)">★</span><span class="star" onclick="rateDim('dim-comm',4)">★</span><span class="star" onclick="rateDim('dim-comm',5)">★</span>
+          </div>
+          <div class="rating-value" id="val-dim-comm">Not rated</div>
+        </div>
+        <div class="rating-card">
+          <div class="rating-card-label">Problem-solving</div>
+          <div class="stars" data-dim="dim-prob">
+            <span class="star" onclick="rateDim('dim-prob',1)">★</span><span class="star" onclick="rateDim('dim-prob',2)">★</span><span class="star" onclick="rateDim('dim-prob',3)">★</span><span class="star" onclick="rateDim('dim-prob',4)">★</span><span class="star" onclick="rateDim('dim-prob',5)">★</span>
+          </div>
+          <div class="rating-value" id="val-dim-prob">Not rated</div>
+        </div>
+        <div class="rating-card">
+          <div class="rating-card-label">Learning agility</div>
+          <div class="stars" data-dim="dim-learn">
+            <span class="star" onclick="rateDim('dim-learn',1)">★</span><span class="star" onclick="rateDim('dim-learn',2)">★</span><span class="star" onclick="rateDim('dim-learn',3)">★</span><span class="star" onclick="rateDim('dim-learn',4)">★</span><span class="star" onclick="rateDim('dim-learn',5)">★</span>
+          </div>
+          <div class="rating-value" id="val-dim-learn">Not rated</div>
+        </div>
+        <div class="rating-card">
+          <div class="rating-card-label">Cultural fit</div>
+          <div class="stars" data-dim="dim-cult">
+            <span class="star" onclick="rateDim('dim-cult',1)">★</span><span class="star" onclick="rateDim('dim-cult',2)">★</span><span class="star" onclick="rateDim('dim-cult',3)">★</span><span class="star" onclick="rateDim('dim-cult',4)">★</span><span class="star" onclick="rateDim('dim-cult',5)">★</span>
+          </div>
+          <div class="rating-value" id="val-dim-cult">Not rated</div>
+        </div>
+      </div>
+
+      <div class="section-sep">Overall Score</div>
+      <div class="q-card" style="text-align:center;padding:24px">
+        <div style="font-family:var(--font-display);font-size:52px;color:var(--accent)" id="overall-score">—</div>
+        <div style="font-size:13px;color:var(--text3);font-family:var(--font-mono)">Average across all rated dimensions</div>
+      </div>
+
+      <div class="section-sep">Hiring Decision</div>
+      <div class="verdict-buttons">
+        <button class="verdict-btn v-strong" onclick="setVerdict(this,'Strong hire')">Strong hire</button>
+        <button class="verdict-btn v-hire" onclick="setVerdict(this,'Hire')">Hire</button>
+        <button class="verdict-btn v-maybe" onclick="setVerdict(this,'Maybe — next round')">Maybe — next round</button>
+        <button class="verdict-btn v-no" onclick="setVerdict(this,'No hire')">No hire</button>
+      </div>
+
+      <div class="section-sep">Strengths Observed</div>
+      <textarea class="note-field" data-key="note-strengths" placeholder="Key strengths you observed during the interview..." oninput="saveNote(this)" style="min-height:72px"></textarea>
+
+      <div class="section-sep">Red Flags / Concerns</div>
+      <textarea class="note-field" data-key="note-redflag" placeholder="Any concerns, gaps, or red flags..." oninput="saveNote(this)" style="min-height:72px"></textarea>
+
+      <div class="section-sep">Final Notes for Hiring Team</div>
+      <textarea class="note-field" data-key="note-final" placeholder="Your overall summary and recommendation for the hiring team..." oninput="saveNote(this)" style="min-height:100px"></textarea>
+
+      <div class="actions-row">
+        <button class="action-btn primary" onclick="window.print()">Print / Save as PDF</button>
+        <button class="action-btn" onclick="exportData()">Export notes as text</button>
+        <button class="action-btn" onclick="copyToClipboard()">Copy summary</button>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'sv_interview_kit';
+let state = { scores:{}, notes:{}, dims:{}, verdict:'', checks:{} };
+let timerInterval = null;
+let timerSeconds = 0;
+let timerRunning = false;
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) state = JSON.parse(saved);
+  } catch(e) {}
+}
+
+function saveState() {
+  const dot = document.getElementById('save-dot');
+  const txt = document.getElementById('save-text');
+  dot.classList.add('saving');
+  txt.textContent = 'Saving...';
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch(e) {}
+  setTimeout(() => {
+    dot.classList.remove('saving');
+    txt.textContent = 'All changes saved';
+  }, 600);
+}
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function scoreQ(el, key, val) {
+  const pills = el.parentElement.querySelectorAll('.score-pill');
+  pills.forEach((p,i) => {
+    p.classList.remove('sel');
+    if (i < val) p.classList.add('sel');
+  });
+  state.scores[key] = val;
+  saveState();
+  updateProgress();
+}
+
+function saveNote(el) {
+  state.notes[el.dataset.key] = el.value;
+  saveState();
+}
+
+function toggleCheck(el) {
+  const key = el.dataset.key;
+  const checked = !state.checks[key];
+  state.checks[key] = checked;
+  el.classList.toggle('checked', checked);
+  saveState();
+}
+
+function rateDim(dim, val) {
+  const row = document.querySelector(`.stars[data-dim="${dim}"]`);
+  row.querySelectorAll('.star').forEach((s,i) => s.classList.toggle('on', i < val));
+  state.dims[dim] = val;
+  const labels = {1:'Weak',2:'Below average',3:'Average',4:'Good',5:'Excellent'};
+  document.getElementById('val-'+dim).textContent = `${val}/5 — ${labels[val]}`;
+  updateOverallScore();
+  saveState();
+}
+
+function updateOverallScore() {
+  const vals = Object.values(state.dims).filter(v=>v>0);
+  if (!vals.length) { document.getElementById('overall-score').textContent = '—'; return; }
+  const avg = (vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1);
+  document.getElementById('overall-score').textContent = avg + '/5';
+}
+
+function setVerdict(el, val) {
+  document.querySelectorAll('.verdict-btn').forEach(b => b.classList.remove('sel'));
+  el.classList.add('sel');
+  state.verdict = val;
+  saveState();
+}
+
+function updateProgress() {
+  const totalQ = 39;
+  const rated = Object.keys(state.scores).length;
+  const pct = Math.round((rated/totalQ)*100);
+  document.getElementById('progress-fill').style.width = pct+'%';
+  document.getElementById('progress-pct').textContent = pct+'%';
+}
+
+function timerToggle() {
+  const btn = document.querySelector('.timer-btn');
+  if (!timerRunning) {
+    timerRunning = true;
+    btn.textContent = 'Pause';
+    timerInterval = setInterval(() => {
+      timerSeconds++;
+      const m = Math.floor(timerSeconds/60).toString().padStart(2,'0');
+      const s = (timerSeconds%60).toString().padStart(2,'0');
+      const el = document.getElementById('timer-display');
+      el.textContent = m+':'+s;
+      el.classList.toggle('warning', timerSeconds > 3600);
+    }, 1000);
+  } else {
+    timerRunning = false;
+    btn.textContent = 'Resume';
+    clearInterval(timerInterval);
+  }
+}
+
+function timerReset() {
+  clearInterval(timerInterval);
+  timerRunning = false;
+  timerSeconds = 0;
+  document.getElementById('timer-display').textContent = '00:00';
+  document.getElementById('timer-display').classList.remove('warning');
+  document.querySelectorAll('.timer-btn')[0].textContent = 'Start';
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function exportData() {
+  const lines = ['INTERVIEW NOTES — SANSKRITI VERMA', '='.repeat(40), ''];
+  const sectionMap = {T:'Technical',P:'Projects',B:'Behavioural',S:'Situational',H:'HR & Culture',C:'Closing'};
+  Object.keys(state.notes).forEach(k => {
+    if (state.notes[k]) lines.push(`[${k}]\n${state.notes[k]}\n`);
+  });
+  lines.push('SCORES: ' + JSON.stringify(state.scores));
+  lines.push('VERDICT: ' + (state.verdict || 'Not set'));
+  const blob = new Blob([lines.join('\n')], {type:'text/plain'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'sanskriti_interview_notes.txt';
+  a.click();
+  showToast('Notes exported!');
+}
+
+function copyToClipboard() {
+  const dims = Object.entries(state.dims).map(([k,v])=>`${k.replace('dim-','')}: ${v}/5`).join(', ');
+  const text = `Interview Summary — Sanskriti Verma\nVerdict: ${state.verdict||'Not set'}\nDimensions: ${dims||'None rated'}\nStrengths: ${state.notes['note-strengths']||'—'}\nConcerns: ${state.notes['note-redflag']||'—'}\nFinal: ${state.notes['note-final']||'—'}`;
+  navigator.clipboard.writeText(text).then(()=>showToast('Copied to clipboard!'));
+}
+
+function clearAll() {
+  if (!confirm('Reset all notes, scores, and ratings? This cannot be undone.')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
+}
+
+function restoreState() {
+  // Restore scores
+  Object.keys(state.scores).forEach(key => {
+    const val = state.scores[key];
+    const row = document.querySelector(`.score-pills[data-key="${key}"]`);
+    if (row) {
+      row.querySelectorAll('.score-pill').forEach((p,i) => {
+        p.classList.remove('sel');
+        if(i<val) p.classList.add('sel');
+      });
+    }
+  });
+  // Restore notes
+  document.querySelectorAll('[data-key]').forEach(el => {
+    if (el.tagName === 'TEXTAREA' && state.notes[el.dataset.key]) {
+      el.value = state.notes[el.dataset.key];
+    }
+  });
+  // Restore dims
+  Object.keys(state.dims).forEach(dim => rateDim(dim, state.dims[dim]));
+  // Restore verdict
+  if (state.verdict) {
+    document.querySelectorAll('.verdict-btn').forEach(btn => {
+      if(btn.textContent.trim() === state.verdict) btn.classList.add('sel');
+    });
+  }
+  // Restore checks
+  document.querySelectorAll('.check-box').forEach(el => {
+    if (state.checks[el.dataset.key]) el.classList.add('checked');
+  });
+  updateProgress();
+  updateOverallScore();
+}
+
+loadState();
+window.addEventListener('DOMContentLoaded', restoreState);
+</script>
+</body>
+</html>
